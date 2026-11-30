@@ -17,13 +17,19 @@
 1. **A risk-based enterprise workflow framework** that combines EU AI Act classification (including Art. 6(3), the profiling override and the Annex III exclusions) with explainable residual-risk scoring and minimum-tier floors, covering AI tools, GenAI and AI agents in one intake.
 2. **Proportionate assessment with conditional specialist routing**, with a machine-checked guarantee that every applicable obligation is evidenced. It cuts estimated governance effort by 53–66% with no loss of coverage.
 3. **An executable protocol for meaningful human oversight** (blind-first, rationale, override, workload cap, dual review) and the Oversight Quality Index. Simulation shows that independence alone trades false overrides for flaw detection, so redundancy is needed for net accuracy gains.
-4. **RAIFlow-Bench**, an open benchmark of 60 annotated enterprise AI use cases, plus an open-source, reproducible implementation.
+4. **The Oversight Drift Detector**, a hierarchical Bayesian model and CUSUM monitor that turn blind-first audit logs into continuous measurement of oversight quality. It is the first method we know of that detects rubber-stamping reviewers from governance logs (AUC 0.88 with only 10 reviews per reviewer), and it shows that blind-first review both *reduces* and *exposes* automation bias.
+5. **Formal assurance of the rule base**, with eight invariants verified over the full intake space (0 violations in about 330k checks) and a 6/6 mutation score, giving auditors machine-checked guarantees.
+6. **RAIFlow-Bench**, an open benchmark of 60 annotated enterprise AI use cases, plus an open-source, reproducible implementation.
 
 ## Figures and tables to include
 * Fig. 1: framework architecture (draw from the pipeline in the README)
 * Fig. 2: `results/figures/e2_effort_vs_coverage.png`
 * Fig. 3: `results/figures/e3_oversight.png`
 * Fig. 4: `results/figures/e5_robustness.png`
+* Fig. 5: `results/figures/e6_drift_detector.png`
+* Table: `results/e2_bootstrap_ci.md`
+* Table: `results/e6_detector_performance.md` (cues = none) and `results/e6_sequential_drift.md`
+* Table: `results/e7_invariants.md` and `results/e7_mutation_analysis.md`
 * Table: `results/e1_triage_validity.md`
 * Table: `results/e2_burden_coverage.md` (synthetic default portfolio + benchmark rows)
 * Table: `results/e3_oversight_summary.md`
