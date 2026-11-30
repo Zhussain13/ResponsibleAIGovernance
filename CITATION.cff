@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use RAIFlow or RAIFlow-Bench, please cite it as below."
+title: "RAIFlow: A Risk-Based Enterprise Workflow Framework for Responsible AI Governance and Meaningful Human Oversight"
+version: 0.1.0
+date-released: 2026-11-30
+license: MIT
+repository-code: "https://github.com/Zhussain13/ResponsibleAITabuMa"
+authors:
+  - family-names: Tabrej
+    given-names: Mohammad
+  - family-names: Hussain
+    given-names: Shaik Mohammed Zaheed
+    orcid: "https://orcid.org/0009-0003-8861-0064"
+keywords:
+  - responsible AI
+  - AI governance
+  - EU AI Act
+  - human oversight
+  - risk assessment
+  - generative AI
+  - agentic AI

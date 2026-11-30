@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "raiflow"
+version = "0.1.0"
+description = "Risk-based enterprise workflow framework for Responsible AI governance and meaningful human oversight"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+dependencies = ["pydantic>=2.5", "PyYAML>=6.0"]
+keywords = ["responsible-ai", "ai-governance", "eu-ai-act", "human-oversight", "risk-assessment"]
+
+[project.optional-dependencies]
+experiments = ["numpy", "pandas", "scipy", "scikit-learn", "matplotlib", "tabulate"]
+api = ["fastapi", "uvicorn"]
+test = ["pytest"]
+
+[project.scripts]
+raiflow = "raiflow.cli:main"
+
+[tool.setuptools]
+packages = ["raiflow"]
+
+[tool.setuptools.package-data]
+raiflow = ["config/*.yaml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
