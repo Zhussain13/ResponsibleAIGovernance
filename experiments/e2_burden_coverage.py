@@ -68,6 +68,28 @@ def tests(df: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
+def bootstrap(df: pd.DataFrame, b: int = 2000, seed: int = 3) -> pd.DataFrame:
+    """Case-resampling bootstrap 95% CIs for RAIFlow's effort reduction vs each baseline."""
+    rng = np.random.default_rng(seed)
+    rows = []
+    for ds, sub in df.groupby("dataset", sort=False):
+        eff = (sub.requester_minutes / 60 + sub.specialist_hours).values
+        piv = sub.assign(effort=eff).pivot(index="id", columns="strategy", values="effort")
+        cov = sub.pivot(index="id", columns="strategy", values="coverage")
+        n = len(piv)
+        for other in ["uniform_full", "tier_only"]:
+            point = 1 - piv["raiflow"].sum() / piv[other].sum()
+            boots = []
+            for _ in range(b):
+                idx = rng.integers(0, n, n)
+                boots.append(1 - piv["raiflow"].values[idx].sum() / piv[other].values[idx].sum())
+            rows.append({"dataset": ds, "comparison": f"RAIFlow vs {STRATEGY_LABEL[other]}",
+                         "effort_reduction": point, "ci95_low": float(np.percentile(boots, 2.5)),
+                         "ci95_high": float(np.percentile(boots, 97.5)),
+                         "coverage_gain_pp": 100 * float((cov["raiflow"] - cov[other]).mean())})
+    return pd.DataFrame(rows)
+
+
 def by_tier(df: pd.DataFrame) -> pd.DataFrame:
     sub = df[df.strategy.isin(["uniform_full", "raiflow"])]
     t = sub.groupby(["tier", "strategy"]).agg(cases=("id", "count"), questions=("questions", "mean"),
@@ -91,6 +113,7 @@ def main():
     summary = summarise(df)
     save_table(summary, "e2_burden_coverage")
     save_table(tests(df), "e2_significance", floatfmt=".3g")
+    save_table(bootstrap(df), "e2_bootstrap_ci")
     bench_df = df[df.dataset.str.startswith("RAIFlow-Bench")]
     save_table(by_tier(bench_df), "e2_by_tier")
 
