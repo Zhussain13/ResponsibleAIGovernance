@@ -1,0 +1,18 @@
+id: EX-AGT-01
+name: Autonomous contract-renewal agent
+description: Agent that reads contracts, negotiates renewal terms by email with suppliers and signs below a value threshold.
+asset_type: ai_agent
+vendor: third_party
+domain: legal.contracting
+interacts_with_people: true
+generates_synthetic_content: true
+external_exposure: true
+uses_confidential_data: true
+data_leaves_org: true
+personal_data: true
+tool_access: external_actions
+autonomy: 3
+impact_severity: 3
+reversibility: partially
+affected_persons: customers
+scale: 2

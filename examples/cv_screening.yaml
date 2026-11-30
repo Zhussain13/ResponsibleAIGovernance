@@ -1,0 +1,14 @@
+id: EX-CV-01
+name: CV screening and ranking
+description: Ranks job applicants and filters out those below a score threshold.
+asset_type: ai_tool
+org_role: deployer
+vendor: third_party
+domain: employment.recruitment
+personal_data: true
+profiling_natural_persons: true
+affected_persons: public
+scale: 3
+autonomy: 2
+impact_severity: 3
+reversibility: partially
