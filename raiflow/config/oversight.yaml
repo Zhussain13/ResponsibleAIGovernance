@@ -1,0 +1,67 @@
+# Human-oversight protocols per governance tier.
+# The design targets known failure modes of human oversight:
+#   - automation bias / anchoring  -> blind_first: reviewers record an independent
+#                                     judgement BEFORE the system recommendation is revealed
+#   - rubber-stamping              -> rationale_required, minimum rationale length
+#   - lack of authority            -> override_allowed, escalation path
+#   - overload and disengagement   -> workload_cap per reviewer per day, rotation
+#   - single point of failure      -> min_reviewers (dual review) with escalation on disagreement
+
+protocols:
+  T1:
+    mode: post_hoc_sampling
+    description: "Sampled post-hoc review of outputs/decisions"
+    sample_rate: 0.10
+    min_reviewers: 1
+    blind_first: false
+    rationale_required: false
+    min_rationale_chars: 0
+    override_allowed: true
+    workload_cap: 60
+    review_minutes: 3
+  T2:
+    mode: approval_gate
+    description: "Single accountable approver before go-live and at each material change"
+    sample_rate: 1.0
+    min_reviewers: 1
+    blind_first: true
+    rationale_required: true
+    min_rationale_chars: 40
+    override_allowed: true
+    workload_cap: 30
+    review_minutes: 8
+  T3:
+    mode: blind_first_dual_review
+    description: "Two independent competent reviewers, blind-first, escalate on disagreement"
+    sample_rate: 1.0
+    min_reviewers: 2
+    blind_first: true
+    rationale_required: true
+    min_rationale_chars: 80
+    override_allowed: true
+    workload_cap: 15
+    review_minutes: 15
+    escalate_on_disagreement: true
+  T0:
+    mode: blocked
+    description: "Prohibited practice - no deployment; legal confirmation only"
+    sample_rate: 1.0
+    min_reviewers: 1
+    blind_first: false
+    rationale_required: true
+    min_rationale_chars: 40
+    override_allowed: false
+    workload_cap: 15
+    review_minutes: 20
+
+# Re-review cadence (days) and event triggers for monitoring.
+monitoring:
+  rereview_days: {T1: 365, T2: 180, T3: 90}
+  triggers:
+    - model_change
+    - prompt_or_config_change
+    - new_data_source
+    - scope_change
+    - incident
+    - regulatory_change
+    - override_rate_spike

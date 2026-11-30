@@ -1,0 +1,89 @@
+# Obligation catalogue used for regulatory-coverage measurement.
+# Each obligation applies to a use case when its `when` condition holds.
+# Summaries are for governance mapping only and are not legal advice.
+
+obligations:
+  # ---------- applies to every AI use case ----------
+  - {id: INT-REG, source: "Internal / ISO/IEC 42001 A.4", title: "Register the AI asset in the AI inventory", when: {}}
+  - {id: AIA-4, source: "AI Act Art. 4", title: "AI literacy of staff operating the system", when: {}}
+  - {id: AIA-5, source: "AI Act Art. 5", title: "Screen for prohibited practices", when: {}}
+
+  # ---------- provider obligations for high-risk systems (Arts. 9-15, 49) ----------
+  - {id: AIA-9, source: "AI Act Art. 9", title: "Risk management system across the lifecycle",
+     when: {all: [{field: regulatory_class, op: eq, value: high}, {field: org_role, op: in, value: [provider, both]}]}}
+  - {id: AIA-10, source: "AI Act Art. 10", title: "Data and data governance",
+     when: {all: [{field: regulatory_class, op: eq, value: high}, {field: org_role, op: in, value: [provider, both]}]}}
+  - {id: AIA-11, source: "AI Act Art. 11", title: "Technical documentation",
+     when: {all: [{field: regulatory_class, op: eq, value: high}, {field: org_role, op: in, value: [provider, both]}]}}
+  - {id: AIA-12, source: "AI Act Art. 12", title: "Automatic record-keeping (logging)",
+     when: {all: [{field: regulatory_class, op: eq, value: high}, {field: org_role, op: in, value: [provider, both]}]}}
+  - {id: AIA-13, source: "AI Act Art. 13", title: "Transparency and instructions for use",
+     when: {all: [{field: regulatory_class, op: eq, value: high}, {field: org_role, op: in, value: [provider, both]}]}}
+  - {id: AIA-14, source: "AI Act Art. 14", title: "Design for effective human oversight",
+     when: {all: [{field: regulatory_class, op: eq, value: high}, {field: org_role, op: in, value: [provider, both]}]}}
+  - {id: AIA-15, source: "AI Act Art. 15", title: "Accuracy, robustness and cybersecurity",
+     when: {all: [{field: regulatory_class, op: eq, value: high}, {field: org_role, op: in, value: [provider, both]}]}}
+  - {id: AIA-49, source: "AI Act Art. 49", title: "Registration in the EU database",
+     when: {all: [{field: regulatory_class, op: eq, value: high}, {field: org_role, op: in, value: [provider, both]}]}}
+
+  # ---------- deployer obligations for high-risk systems (Arts. 26, 27, 86) ----------
+  - {id: AIA-26.1, source: "AI Act Art. 26(1)", title: "Use in accordance with instructions for use",
+     when: {all: [{field: regulatory_class, op: eq, value: high}, {field: org_role, op: in, value: [deployer, both]}]}}
+  - {id: AIA-26.2, source: "AI Act Art. 26(2)", title: "Assign human oversight to competent, authorised persons",
+     when: {all: [{field: regulatory_class, op: eq, value: high}, {field: org_role, op: in, value: [deployer, both]}]}}
+  - {id: AIA-26.4, source: "AI Act Art. 26(4)", title: "Ensure input data is relevant and representative",
+     when: {all: [{field: regulatory_class, op: eq, value: high}, {field: org_role, op: in, value: [deployer, both]}]}}
+  - {id: AIA-26.5, source: "AI Act Art. 26(5)", title: "Monitor operation and report serious incidents",
+     when: {all: [{field: regulatory_class, op: eq, value: high}, {field: org_role, op: in, value: [deployer, both]}]}}
+  - {id: AIA-26.6, source: "AI Act Art. 26(6)", title: "Retain automatically generated logs (>= 6 months)",
+     when: {all: [{field: regulatory_class, op: eq, value: high}, {field: org_role, op: in, value: [deployer, both]}]}}
+  - {id: AIA-26.7, source: "AI Act Art. 26(7)", title: "Inform workers' representatives and affected workers",
+     when: {all: [{field: regulatory_class, op: eq, value: high}, {field: org_role, op: in, value: [deployer, both]},
+                  {field: domain_area, op: eq, value: employment}]}}
+  - {id: AIA-26.11, source: "AI Act Art. 26(11)", title: "Inform natural persons subject to decisions",
+     when: {all: [{field: regulatory_class, op: eq, value: high}, {field: org_role, op: in, value: [deployer, both]},
+                  {field: affected_persons, op: ne, value: none}]}}
+  - {id: AIA-27, source: "AI Act Art. 27", title: "Fundamental rights impact assessment",
+     when: {all: [{field: regulatory_class, op: eq, value: high}, {field: org_role, op: in, value: [deployer, both]},
+                  {any: [{field: public_body_or_public_service, op: truthy},
+                         {field: domain, op: in, value: [credit.scoring, insurance.life_health_pricing]}]}]}}
+  - {id: AIA-86, source: "AI Act Art. 86", title: "Right to explanation of individual decision-making",
+     when: {all: [{field: regulatory_class, op: eq, value: high}, {field: affected_persons, op: ne, value: none},
+                  {field: impact_severity, op: gte, value: 3}]}}
+
+  # ---------- transparency (Art. 50) ----------
+  - {id: AIA-50.1, source: "AI Act Art. 50(1)", title: "Inform people they are interacting with AI",
+     when: {field: interacts_with_people, op: truthy}}
+  - {id: AIA-50.2, source: "AI Act Art. 50(2)", title: "Machine-readable marking of synthetic content",
+     when: {all: [{field: generates_synthetic_content, op: truthy}, {field: org_role, op: in, value: [provider, both]}]}}
+  - {id: AIA-50.4, source: "AI Act Art. 50(4)", title: "Disclose deep fakes and AI-generated public-interest text",
+     when: {any: [{field: deepfake, op: truthy}, {field: public_interest_text, op: truthy}]}}
+
+  # ---------- GDPR ----------
+  - {id: GDPR-13, source: "GDPR Art. 13-14", title: "Privacy notice covers AI processing",
+     when: {field: personal_data, op: truthy}}
+  - {id: GDPR-22, source: "GDPR Art. 22", title: "Safeguards for solely automated decisions",
+     when: {all: [{field: personal_data, op: truthy}, {field: autonomy, op: gte, value: 2},
+                  {field: impact_severity, op: gte, value: 3}, {field: affected_persons, op: ne, value: none}]}}
+  - {id: GDPR-28, source: "GDPR Art. 28", title: "Processor agreement with AI vendor",
+     when: {all: [{field: personal_data, op: truthy}, {field: vendor, op: eq, value: third_party}]}}
+  - {id: GDPR-35, source: "GDPR Art. 35", title: "Data protection impact assessment",
+     when: {all: [{field: personal_data, op: truthy},
+                  {any: [{field: special_category_data, op: truthy}, {field: profiling_natural_persons, op: truthy},
+                         {field: regulatory_class, op: eq, value: high}]}]}}
+
+  # ---------- ISO/IEC 42001 and internal controls ----------
+  - {id: ISO-6.1.4, source: "ISO/IEC 42001 cl. 6.1.4", title: "AI system impact assessment",
+     when: {field: tier_rank, op: gte, value: 2}}
+  - {id: INT-MON, source: "ISO/IEC 42001 cl. 9.1", title: "Post-deployment monitoring plan and KPIs",
+     when: {field: tier_rank, op: gte, value: 2}}
+  - {id: INT-INC, source: "Internal policy", title: "AI incident response and rollback",
+     when: {field: tier_rank, op: gte, value: 2}}
+  - {id: INT-VEND, source: "ISO/IEC 27001 A.5.19", title: "Vendor security assessment",
+     when: {any: [{field: vendor, op: eq, value: third_party}, {field: data_leaves_org, op: truthy}]}}
+  - {id: INT-GEN, source: "NIST AI 600-1", title: "Generative output quality (confabulation, IP, harmful content)",
+     when: {field: asset_type, op: in, value: [genai, ai_agent]}}
+  - {id: INT-AGT, source: "Internal policy / OWASP LLM06", title: "Agent action controls (allow-list, limits, kill switch)",
+     when: {field: asset_type, op: eq, value: ai_agent}}
+  - {id: INT-HO, source: "Internal policy", title: "Defined human oversight checkpoint and accountable owner",
+     when: {field: tier_rank, op: gte, value: 2}}

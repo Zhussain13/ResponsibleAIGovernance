@@ -1,0 +1,94 @@
+# Conditional specialist routing. Facts available to conditions: every intake field,
+# plus derived facts: tier (T0..T3), tier_rank (1..3, 4 for T0), regulatory_class, domain_area.
+
+specialists:
+  responsible_ai: {label: "Responsible AI / AI governance", review_hours: 2.0}
+  privacy: {label: "Privacy / Data Protection", review_hours: 3.0}
+  security: {label: "Cyber / Information Security", review_hours: 3.0}
+  legal: {label: "Legal (regulatory, IP, contract)", review_hours: 2.5}
+  fundamental_rights: {label: "Fundamental Rights Impact (Art. 27)", review_hours: 6.0}
+  employee_relations: {label: "HR / Works Council", review_hours: 1.5}
+  procurement: {label: "Third-party / Vendor risk", review_hours: 2.0}
+
+rules:
+  - id: R01-rai-core
+    specialist: responsible_ai
+    when: {field: tier_rank, op: gte, value: 2}
+    reason: "Medium or high governance tier requires RAI review"
+    ref: "Internal policy; ISO/IEC 42001 cl. 6.1"
+
+  - id: R02-privacy-personal-data
+    specialist: privacy
+    when: {field: personal_data, op: truthy}
+    reason: "Processes personal data"
+    ref: "GDPR Art. 5, 6, 13-14"
+
+  - id: R03-privacy-dpia
+    specialist: privacy
+    artefact: DPIA
+    when:
+      any:
+        - {field: special_category_data, op: truthy}
+        - {all: [{field: profiling_natural_persons, op: truthy}, {field: personal_data, op: truthy}]}
+        - {all: [{field: regulatory_class, op: eq, value: high}, {field: personal_data, op: truthy}]}
+    reason: "Likely high-risk processing - DPIA required"
+    ref: "GDPR Art. 35; AI Act Art. 26(9)"
+
+  - id: R04-security-third-party
+    specialist: security
+    when:
+      any:
+        - {field: vendor, op: eq, value: third_party}
+        - {field: data_leaves_org, op: truthy}
+    reason: "Third-party service or data leaves the organisation"
+    ref: "ISO/IEC 27001 A.5.19-5.23"
+
+  - id: R05-security-agent-actions
+    specialist: security
+    artefact: AGENT_THREAT_MODEL
+    when:
+      any:
+        - {field: asset_type, op: eq, value: ai_agent}
+        - {field: tool_access, op: in, value: [write, external_actions]}
+    reason: "Agent with tool access - prompt injection, excessive agency"
+    ref: "OWASP Top 10 for LLM Applications (LLM01, LLM06); AI Act Art. 15"
+
+  - id: R06-legal-high-risk
+    specialist: legal
+    when: {field: regulatory_class, op: in, value: [high, prohibited]}
+    reason: "High-risk or potentially prohibited under the AI Act"
+    ref: "AI Act Art. 5, 6, 26"
+
+  - id: R07-legal-genai-external
+    specialist: legal
+    when: {all: [{field: generates_synthetic_content, op: truthy}, {field: external_exposure, op: truthy}]}
+    reason: "Externally published synthetic content - IP and disclosure"
+    ref: "AI Act Art. 50(2)-(4)"
+
+  - id: R08-procurement-vendor
+    specialist: procurement
+    when: {all: [{field: vendor, op: eq, value: third_party}, {field: tier_rank, op: gte, value: 2}]}
+    reason: "Third-party AI at medium or high tier - contractual controls"
+    ref: "AI Act Art. 25-26; internal vendor policy"
+
+  - id: R09-fria
+    specialist: fundamental_rights
+    artefact: FRIA
+    when:
+      all:
+        - {field: regulatory_class, op: eq, value: high}
+        - {field: org_role, op: in, value: [deployer, both]}
+        - any:
+            - {field: public_body_or_public_service, op: truthy}
+            - {field: domain, op: in, value: [credit.scoring, insurance.life_health_pricing]}
+    reason: "Deployer obliged to perform a Fundamental Rights Impact Assessment"
+    ref: "AI Act Art. 27"
+
+  - id: R10-works-council
+    specialist: employee_relations
+    when:
+      all:
+        - {field: regulatory_class, op: eq, value: high}
+        - {field: domain_area, op: eq, value: employment}
+    reason: "High-risk AI at the workplace - inform workers' representatives"
+    ref: "AI Act Art. 26(7)"

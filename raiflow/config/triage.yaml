@@ -1,0 +1,84 @@
+# RAIFlow triage configuration.
+# Regulatory classification follows Regulation (EU) 2024/1689 (AI Act).
+# Mappings are a structured summary for governance triage, NOT legal advice.
+
+prohibited_practices:          # Art. 5(1)
+  subliminal_manipulation: "Art. 5(1)(a) subliminal, manipulative or deceptive techniques"
+  exploit_vulnerabilities: "Art. 5(1)(b) exploiting vulnerabilities (age, disability, socio-economic situation)"
+  social_scoring: "Art. 5(1)(c) social scoring leading to detrimental treatment"
+  predictive_policing_profiling: "Art. 5(1)(d) crime risk prediction based solely on profiling"
+  untargeted_face_scraping: "Art. 5(1)(e) untargeted scraping of facial images"
+  emotion_recognition_workplace_education: "Art. 5(1)(f) emotion recognition in workplace or education"
+  biometric_categorisation_sensitive: "Art. 5(1)(g) biometric categorisation inferring sensitive attributes"
+  realtime_rbi_law_enforcement: "Art. 5(1)(h) real-time remote biometric identification for law enforcement"
+
+# Annex III high-risk areas, keyed by intake domain. Exact keys or prefix keys ending with ".*".
+annex_iii:
+  biometrics.remote_identification: "Annex III 1(a) remote biometric identification"
+  biometrics.categorisation: "Annex III 1(b) biometric categorisation"
+  biometrics.emotion_recognition: "Annex III 1(c) emotion recognition"
+  critical_infrastructure.safety: "Annex III 2 safety component of critical infrastructure"
+  education.admission: "Annex III 3(a) access or admission to education"
+  education.assessment: "Annex III 3(b) evaluating learning outcomes"
+  education.level_assessment: "Annex III 3(c) assessing appropriate level of education"
+  education.proctoring: "Annex III 3(d) monitoring prohibited behaviour during tests"
+  employment.recruitment: "Annex III 4(a) recruitment and selection"
+  employment.performance: "Annex III 4(b) monitoring and evaluating performance"
+  employment.task_allocation: "Annex III 4(b) task allocation based on behaviour or traits"
+  employment.termination: "Annex III 4(b) promotion and termination decisions"
+  public_benefits.eligibility: "Annex III 5(a) eligibility for public assistance"
+  credit.scoring: "Annex III 5(b) creditworthiness and credit scoring"
+  insurance.life_health_pricing: "Annex III 5(c) life and health insurance risk and pricing"
+  emergency.triage: "Annex III 5(d) emergency call evaluation and dispatch"
+  law_enforcement.*: "Annex III 6 law enforcement"
+  migration.*: "Annex III 7 migration, asylum and border control"
+  justice.*: "Annex III 8(a) administration of justice"
+  elections.*: "Annex III 8(b) influencing elections or voting behaviour"
+
+# Explicit carve-outs inside Annex III areas.
+annex_iii_exclusions:
+  credit.fraud_detection: "Annex III 5(b) excludes AI used to detect financial fraud"
+  biometrics.verification: "Annex III 1(a) excludes verification confirming a person is who they claim"
+
+# Internal residual-risk score (0-100). Weights must sum to 1.
+dimensions:
+  severity:        {weight: 0.25, field: impact_severity, map: {1: 0.0, 2: 0.33, 3: 0.67, 4: 1.0}}
+  scale:           {weight: 0.10, field: scale, map: {1: 0.0, 2: 0.33, 3: 0.67, 4: 1.0}}
+  autonomy:        {weight: 0.15, field: autonomy, map: {0: 0.0, 1: 0.33, 2: 0.67, 3: 1.0}}
+  reversibility:   {weight: 0.10, field: reversibility, map: {reversible: 0.0, partially: 0.5, irreversible: 1.0}}
+  data_sensitivity: {weight: 0.12}   # computed: special 1.0 > personal 0.6 > confidential 0.4 > 0
+  exposure:        {weight: 0.10}    # computed: affected persons, raised by external exposure
+  vulnerability:   {weight: 0.08, field: vulnerable_groups, map: {true: 1.0, false: 0.0}}
+  action_capability: {weight: 0.10, field: tool_access, map: {none: 0.0, read: 0.2, write: 0.6, external_actions: 1.0}}
+
+thresholds:
+  T2: 30
+  T3: 55
+
+# Minimum tiers regardless of score. Evaluated with raiflow.conditions.
+floors:
+  - id: F1-agent-write
+    tier: T2
+    reason: "Agent can change systems or act externally"
+    when: {all: [{field: asset_type, op: eq, value: ai_agent},
+                 {field: tool_access, op: in, value: [write, external_actions]}]}
+  - id: F2-autonomous-severe
+    tier: T3
+    reason: "Autonomous operation with significant or severe impact"
+    when: {all: [{field: autonomy, op: gte, value: 3}, {field: impact_severity, op: gte, value: 3}]}
+  - id: F3-special-category
+    tier: T2
+    reason: "Special-category personal data (GDPR Art. 9)"
+    when: {field: special_category_data, op: truthy}
+  - id: F4-vulnerable-severe
+    tier: T3
+    reason: "Vulnerable groups with significant or severe impact"
+    when: {all: [{field: vulnerable_groups, op: truthy}, {field: impact_severity, op: gte, value: 3}]}
+  - id: F5-external-synthetic
+    tier: T2
+    reason: "Synthetic content published externally"
+    when: {all: [{field: generates_synthetic_content, op: truthy}, {field: external_exposure, op: truthy}]}
+  - id: F6-training-personal
+    tier: T2
+    reason: "Training or fine-tuning on personal data"
+    when: {all: [{field: trains_or_finetunes, op: truthy}, {field: personal_data, op: truthy}]}

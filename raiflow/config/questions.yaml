@@ -1,0 +1,199 @@
+# Rationalised question bank.
+# A question is asked when ALL hold:
+#   * the use case's governance tier >= min_tier
+#   * asset_type is in asset_types (default: all)
+#   * requires_specialist (if set) was routed
+#   * the optional `when` condition holds
+# `obligations` lists the obligation ids the answer evidences (see obligations.yaml).
+# `minutes` is the estimated time for the requester to answer, incl. evidence upload.
+
+questions:
+  # ---------------- Core - every use case ----------------
+  - {id: C01, section: core, min_tier: T1, minutes: 3, obligations: [INT-REG],
+     text: "Describe the intended purpose, users and decision supported by the AI system."}
+  - {id: C02, section: core, min_tier: T1, minutes: 2, obligations: [AIA-5],
+     text: "Confirm the system does not perform any practice listed in AI Act Art. 5."}
+  - {id: C03, section: core, min_tier: T1, minutes: 3, obligations: [AIA-4],
+     text: "Who will operate the system and what AI literacy training have they completed?"}
+  - {id: C04, section: core, min_tier: T1, minutes: 2, obligations: [INT-REG],
+     text: "Name the business owner and accountable executive."}
+  - {id: C05, section: core, min_tier: T1, minutes: 3,
+     text: "List the data sources the system uses or produces."}
+  - {id: C06, section: core, min_tier: T1, minutes: 3,
+     text: "What known limitations are communicated to users?"}
+  - {id: M01, section: monitoring, min_tier: T1, minutes: 2,
+     text: "Set a re-review date and the change triggers that would require re-assessment."}
+
+  # ---------------- Core - medium tier ----------------
+  - {id: C10, section: core, min_tier: T2, minutes: 10, evidence_required: true, obligations: [ISO-6.1.4],
+     text: "Assess the impact of the system on individuals, groups and society (ISO/IEC 42001 6.1.4)."}
+  - {id: C11, section: core, min_tier: T2, minutes: 8, evidence_required: true, obligations: [INT-MON],
+     text: "Define performance metrics, acceptance thresholds and test results."}
+  - {id: C12, section: core, min_tier: T2, minutes: 6, obligations: [INT-MON],
+     text: "Describe the post-deployment monitoring plan, KPIs and owners."}
+  - {id: C13, section: core, min_tier: T2, minutes: 5, obligations: [INT-INC],
+     text: "Describe incident response, escalation and rollback for AI failures."}
+  - {id: C14, section: core, min_tier: T2, minutes: 5, obligations: [INT-HO],
+     text: "Define the human oversight checkpoint: who reviews what, when, and with what authority to override."}
+  - {id: C15, section: core, min_tier: T2, minutes: 10, evidence_required: true, obligations: [ISO-6.1.4],
+     text: "Provide bias and fairness evaluation across relevant groups."}
+  - {id: C16, section: core, min_tier: T2, minutes: 5,
+     text: "How are outputs explained to users and affected persons?"}
+  - {id: C17, section: core, min_tier: T2, minutes: 4,
+     text: "Describe version control and change management for models and prompts."}
+
+  # ---------------- Core - high tier ----------------
+  - {id: C30, section: core, min_tier: T3, minutes: 10, evidence_required: true, obligations: [ISO-6.1.4],
+     text: "Provide adversarial / red-team testing results."}
+  - {id: C31, section: core, min_tier: T3, minutes: 8,
+     text: "Which affected stakeholders were consulted and what changed as a result?"}
+  - {id: C32, section: core, min_tier: T3, minutes: 5, obligations: [INT-HO],
+     text: "How can affected persons contest an outcome and obtain human review?"}
+
+  # ---------------- Provider obligations (high-risk) ----------------
+  - {id: H01, section: high_risk_provider, min_tier: T1, minutes: 15, evidence_required: true, obligations: [AIA-9],
+     when: {all: [{field: regulatory_class, op: eq, value: high}, {field: org_role, op: in, value: [provider, both]}]},
+     text: "Provide the lifecycle risk management system documentation (Art. 9)."}
+  - {id: H02, section: high_risk_provider, min_tier: T1, minutes: 12, evidence_required: true, obligations: [AIA-10],
+     when: {all: [{field: regulatory_class, op: eq, value: high}, {field: org_role, op: in, value: [provider, both]}]},
+     text: "Describe training, validation and test data governance (Art. 10)."}
+  - {id: H03, section: high_risk_provider, min_tier: T1, minutes: 10, evidence_required: true, obligations: [AIA-11],
+     when: {all: [{field: regulatory_class, op: eq, value: high}, {field: org_role, op: in, value: [provider, both]}]},
+     text: "Provide technical documentation per Annex IV (Art. 11)."}
+  - {id: H04, section: high_risk_provider, min_tier: T1, minutes: 6, obligations: [AIA-12],
+     when: {all: [{field: regulatory_class, op: eq, value: high}, {field: org_role, op: in, value: [provider, both]}]},
+     text: "Describe automatic event logging capabilities (Art. 12)."}
+  - {id: H05, section: high_risk_provider, min_tier: T1, minutes: 8, obligations: [AIA-13],
+     when: {all: [{field: regulatory_class, op: eq, value: high}, {field: org_role, op: in, value: [provider, both]}]},
+     text: "Provide instructions for use for deployers (Art. 13)."}
+  - {id: H06, section: high_risk_provider, min_tier: T1, minutes: 10, obligations: [AIA-14],
+     when: {all: [{field: regulatory_class, op: eq, value: high}, {field: org_role, op: in, value: [provider, both]}]},
+     text: "Describe built-in oversight measures, including stop and override functions (Art. 14)."}
+  - {id: H07, section: high_risk_provider, min_tier: T1, minutes: 12, evidence_required: true, obligations: [AIA-15],
+     when: {all: [{field: regulatory_class, op: eq, value: high}, {field: org_role, op: in, value: [provider, both]}]},
+     text: "Provide accuracy, robustness and cybersecurity test evidence (Art. 15)."}
+  - {id: H08, section: high_risk_provider, min_tier: T1, minutes: 3, obligations: [AIA-49],
+     when: {all: [{field: regulatory_class, op: eq, value: high}, {field: org_role, op: in, value: [provider, both]}]},
+     text: "Confirm registration in the EU database (Art. 49)."}
+
+  # ---------------- Deployer obligations (high-risk) ----------------
+  - {id: D01, section: high_risk_deployer, min_tier: T1, minutes: 4, obligations: [AIA-26.1],
+     when: {all: [{field: regulatory_class, op: eq, value: high}, {field: org_role, op: in, value: [deployer, both]}]},
+     text: "Confirm use follows the provider's instructions for use (Art. 26(1))."}
+  - {id: D02, section: high_risk_deployer, min_tier: T1, minutes: 6, obligations: [AIA-26.2],
+     when: {all: [{field: regulatory_class, op: eq, value: high}, {field: org_role, op: in, value: [deployer, both]}]},
+     text: "Name the assigned overseers and evidence their competence, training and authority (Art. 26(2))."}
+  - {id: D03, section: high_risk_deployer, min_tier: T1, minutes: 5, obligations: [AIA-26.4],
+     when: {all: [{field: regulatory_class, op: eq, value: high}, {field: org_role, op: in, value: [deployer, both]}]},
+     text: "How is input data checked for relevance and representativeness (Art. 26(4))?"}
+  - {id: D04, section: high_risk_deployer, min_tier: T1, minutes: 5, obligations: [AIA-26.5],
+     when: {all: [{field: regulatory_class, op: eq, value: high}, {field: org_role, op: in, value: [deployer, both]}]},
+     text: "Describe operational monitoring and serious-incident reporting (Art. 26(5))."}
+  - {id: D05, section: high_risk_deployer, min_tier: T1, minutes: 3, obligations: [AIA-26.6],
+     when: {all: [{field: regulatory_class, op: eq, value: high}, {field: org_role, op: in, value: [deployer, both]}]},
+     text: "Confirm logs are retained for at least six months (Art. 26(6))."}
+  - {id: D06, section: high_risk_deployer, min_tier: T1, minutes: 4, obligations: [AIA-26.11],
+     when: {all: [{field: regulatory_class, op: eq, value: high}, {field: org_role, op: in, value: [deployer, both]},
+                  {field: affected_persons, op: ne, value: none}]},
+     text: "How are affected persons informed that a high-risk AI system is used (Art. 26(11))?"}
+  - {id: D07, section: high_risk_deployer, min_tier: T1, minutes: 5, obligations: [AIA-86],
+     when: {all: [{field: regulatory_class, op: eq, value: high}, {field: affected_persons, op: ne, value: none},
+                  {field: impact_severity, op: gte, value: 3}]},
+     text: "Describe the process to give affected persons an explanation of decisions (Art. 86)."}
+
+  # ---------------- Transparency (Art. 50) ----------------
+  - {id: T01, section: transparency, min_tier: T1, minutes: 3, obligations: [AIA-50.1],
+     when: {field: interacts_with_people, op: truthy},
+     text: "How are people informed that they are interacting with an AI system?"}
+  - {id: T02, section: transparency, min_tier: T1, minutes: 5, obligations: [AIA-50.2],
+     when: {all: [{field: generates_synthetic_content, op: truthy}, {field: org_role, op: in, value: [provider, both]}]},
+     text: "How are synthetic outputs marked in a machine-readable format?"}
+  - {id: T03, section: transparency, min_tier: T1, minutes: 3, obligations: [AIA-50.4],
+     when: {any: [{field: deepfake, op: truthy}, {field: public_interest_text, op: truthy}]},
+     text: "How are deep fakes or AI-generated public-interest texts disclosed?"}
+
+  # ---------------- Generative AI ----------------
+  - {id: G01, section: genai, min_tier: T1, minutes: 6, asset_types: [genai, ai_agent], obligations: [INT-GEN],
+     text: "What controls limit confabulation (grounding, citations, refusal behaviour)?"}
+  - {id: G02, section: genai, min_tier: T2, minutes: 4, asset_types: [genai, ai_agent], obligations: [INT-GEN],
+     text: "What harmful-content filtering is in place?"}
+  - {id: G03, section: genai, min_tier: T2, minutes: 4, asset_types: [genai, ai_agent],
+     text: "How are confidential data and prompts protected from leakage?"}
+  - {id: G04, section: genai, min_tier: T1, minutes: 4, asset_types: [genai, ai_agent], obligations: [INT-GEN],
+     when: {field: external_exposure, op: truthy},
+     text: "Is every output reviewed by a human before external use? Describe the check."}
+
+  # ---------------- AI agents ----------------
+  - {id: A01, section: agent, min_tier: T1, minutes: 6, asset_types: [ai_agent], obligations: [INT-AGT],
+     text: "List the tools and actions the agent may use (allow-list) and their permission scope."}
+  - {id: A02, section: agent, min_tier: T1, minutes: 4, asset_types: [ai_agent], obligations: [INT-AGT],
+     text: "Describe the kill switch and how the agent is interrupted."}
+  - {id: A03, section: agent, min_tier: T2, minutes: 6, asset_types: [ai_agent], obligations: [INT-AGT, INT-HO],
+     text: "Which actions require human approval before execution (approval thresholds)?"}
+  - {id: A04, section: agent, min_tier: T2, minutes: 5, asset_types: [ai_agent], obligations: [INT-AGT],
+     text: "How are agent plans, tool calls and outcomes logged for traceability?"}
+  - {id: A05, section: agent, min_tier: T3, minutes: 5, asset_types: [ai_agent],
+     text: "What limits apply to delegation between agents and to recursive actions?"}
+
+  # ---------------- Privacy ----------------
+  - {id: P01, section: privacy, min_tier: T1, minutes: 6, requires_specialist: privacy, obligations: [GDPR-13],
+     text: "State the lawful basis and confirm the privacy notice covers this processing."}
+  - {id: P02, section: privacy, min_tier: T1, minutes: 5, requires_specialist: privacy,
+     text: "Describe data minimisation and retention."}
+  - {id: P03, section: privacy, min_tier: T1, minutes: 30, evidence_required: true, requires_specialist: privacy,
+     obligations: [GDPR-35],
+     when: {any: [{field: special_category_data, op: truthy}, {field: profiling_natural_persons, op: truthy},
+                  {field: regulatory_class, op: eq, value: high}]},
+     text: "Complete the Data Protection Impact Assessment (GDPR Art. 35)."}
+  - {id: P04, section: privacy, min_tier: T1, minutes: 8, requires_specialist: privacy, obligations: [GDPR-22],
+     when: {all: [{field: autonomy, op: gte, value: 2}, {field: impact_severity, op: gte, value: 3},
+                  {field: affected_persons, op: ne, value: none}]},
+     text: "Describe safeguards for solely automated decisions (GDPR Art. 22)."}
+  - {id: P05, section: privacy, min_tier: T1, minutes: 4, requires_specialist: privacy, obligations: [GDPR-28],
+     when: {field: vendor, op: eq, value: third_party},
+     text: "Confirm a processor agreement is in place with the vendor."}
+  - {id: P06, section: privacy, min_tier: T2, minutes: 5, requires_specialist: privacy,
+     text: "How are data-subject rights (access, erasure, objection) handled?"}
+
+  # ---------------- Security ----------------
+  - {id: S01, section: security, min_tier: T1, minutes: 10, requires_specialist: security, obligations: [INT-VEND],
+     when: {any: [{field: vendor, op: eq, value: third_party}, {field: data_leaves_org, op: truthy}]},
+     text: "Provide the vendor security assessment."}
+  - {id: S02, section: security, min_tier: T1, minutes: 5, requires_specialist: security,
+     when: {field: data_leaves_org, op: truthy},
+     text: "Where is data processed and stored? Describe cross-border transfers."}
+  - {id: S03, section: security, min_tier: T2, minutes: 5, requires_specialist: security,
+     text: "Describe access control, authentication and secrets management."}
+  - {id: S04, section: security, min_tier: T1, minutes: 15, evidence_required: true, requires_specialist: security,
+     asset_types: [ai_agent], obligations: [INT-AGT],
+     text: "Provide the agent threat model (prompt injection, excessive agency, data exfiltration)."}
+  - {id: S05, section: security, min_tier: T3, minutes: 5, requires_specialist: security,
+     text: "Describe model and dependency supply-chain controls."}
+
+  # ---------------- Legal ----------------
+  - {id: L01, section: legal, min_tier: T1, minutes: 6, requires_specialist: legal, obligations: [AIA-5],
+     text: "Legal sign-off of the AI Act classification and role (provider/deployer)."}
+  - {id: L02, section: legal, min_tier: T1, minutes: 5, requires_specialist: legal, asset_types: [genai, ai_agent],
+     obligations: [INT-GEN],
+     text: "Assess IP ownership, licensing and third-party rights in outputs."}
+  - {id: L03, section: legal, min_tier: T1, minutes: 6, requires_specialist: legal,
+     when: {field: vendor, op: eq, value: third_party},
+     text: "Review contractual AI terms (liability, data use, model training on customer data)."}
+
+  # ---------------- Fundamental rights ----------------
+  - {id: F01, section: fundamental_rights, min_tier: T1, minutes: 45, evidence_required: true,
+     requires_specialist: fundamental_rights, obligations: [AIA-27],
+     text: "Complete the Fundamental Rights Impact Assessment (Art. 27)."}
+  - {id: F02, section: fundamental_rights, min_tier: T1, minutes: 10, requires_specialist: fundamental_rights,
+     text: "Describe consultation with representatives of affected groups."}
+
+  # ---------------- Employee relations ----------------
+  - {id: E01, section: employee_relations, min_tier: T1, minutes: 4, requires_specialist: employee_relations,
+     obligations: [AIA-26.7],
+     text: "Confirm workers' representatives and affected workers have been informed (Art. 26(7))."}
+
+  # ---------------- Procurement ----------------
+  - {id: V01, section: procurement, min_tier: T1, minutes: 6, requires_specialist: procurement,
+     text: "Provide the vendor's AI governance attestations (e.g., ISO/IEC 42001 certificate, model cards)."}
+  - {id: V02, section: procurement, min_tier: T1, minutes: 4, requires_specialist: procurement,
+     text: "Describe exit, termination and data-return arrangements."}
