@@ -1,0 +1,319 @@
+# RAIFlow-Bench v1: 60 enterprise AI use-case scenarios.
+#
+# Each item has a free-text description, a structured intake, and a reference
+# regulatory class with the legal basis. Reference labels were assigned by the
+# authors from the text of Regulation (EU) 2024/1689 BEFORE running the engine.
+# They are NOT legal advice and must be validated by independent annotators
+# (see docs/annotation_protocol.md) before use as ground truth in a publication.
+#
+# `edge_case` marks items that test specific legal nuances.
+
+usecases:
+# ---------------------------------------------------------------- Legal function
+- id: UC01
+  name: Contract clause extraction assistant
+  description: GenAI copilot that extracts key clauses from supplier contracts for in-house lawyers, who verify every output.
+  intake: {asset_type: genai, vendor: third_party, domain: legal.contract_review, uses_confidential_data: true, data_leaves_org: true, personal_data: true, affected_persons: internal_employees, scale: 2, autonomy: 1, impact_severity: 2}
+  reference: {regulatory_class: minimal, basis: "No Art. 5/6/50 trigger; internal drafting support"}
+- id: UC02
+  name: Legal research chatbot
+  description: Chat assistant answering lawyers' questions over a curated case-law corpus.
+  intake: {asset_type: genai, vendor: third_party, domain: legal.research, interacts_with_people: true, uses_confidential_data: true, data_leaves_org: true, affected_persons: internal_employees, scale: 2, autonomy: 1, impact_severity: 2}
+  reference: {regulatory_class: limited, basis: "Art. 50(1) direct interaction with natural persons"}
+- id: UC03
+  name: NDA first-draft generator
+  description: Generates first drafts of NDAs from templates; lawyer reviews before sending.
+  intake: {asset_type: genai, vendor: third_party, domain: legal.drafting, generates_synthetic_content: true, external_exposure: true, uses_confidential_data: true, affected_persons: customers, scale: 2, autonomy: 1, impact_severity: 2}
+  reference: {regulatory_class: limited, basis: "Art. 50(2) synthetic text content (provider obligation lies with the GenAI provider)"}
+- id: UC04
+  name: Legal invoice anomaly detection
+  description: ML model flags outside-counsel invoices whose billing deviates from guidelines for e-billing review.
+  intake: {asset_type: ai_tool, vendor: third_party, domain: finance.invoice_review, personal_data: true, affected_persons: customers, scale: 2, autonomy: 1, impact_severity: 2}
+  reference: {regulatory_class: minimal, basis: "No Annex III area"}
+- id: UC05
+  name: Brand protection infringement monitor
+  description: Image and text classifier scanning marketplaces for counterfeit listings of company brands.
+  intake: {asset_type: ai_tool, vendor: third_party, domain: legal.brand_protection, external_exposure: true, affected_persons: public, scale: 3, autonomy: 1, impact_severity: 2}
+  reference: {regulatory_class: minimal, basis: "No Annex III area; no transparency trigger"}
+- id: UC06
+  name: Autonomous contract-renewal agent
+  description: Agent that reads contracts, negotiates renewal terms by email with suppliers and signs below a value threshold.
+  intake: {asset_type: ai_agent, vendor: third_party, domain: legal.contracting, interacts_with_people: true, generates_synthetic_content: true, external_exposure: true, uses_confidential_data: true, data_leaves_org: true, personal_data: true, tool_access: external_actions, autonomy: 3, impact_severity: 3, reversibility: partially, affected_persons: customers, scale: 2}
+  reference: {regulatory_class: limited, basis: "Art. 50(1) interacts with natural persons; not an Annex III area"}
+- id: UC07
+  name: Litigation outcome predictor for court filings
+  description: Tool used by a court to research and interpret facts and law and suggest outcomes in civil cases.
+  intake: {asset_type: ai_tool, org_role: deployer, vendor: third_party, domain: justice.judicial_support, public_body_or_public_service: true, personal_data: true, affected_persons: public, scale: 3, autonomy: 1, impact_severity: 4, reversibility: partially}
+  reference: {regulatory_class: high, basis: "Annex III 8(a) assisting a judicial authority"}
+- id: UC08
+  name: e-Discovery document review (TAR)
+  description: Technology-assisted review ranking documents by relevance for litigation; lawyers review samples.
+  intake: {asset_type: ai_tool, vendor: third_party, domain: legal.ediscovery, personal_data: true, uses_confidential_data: true, data_leaves_org: true, affected_persons: customers, scale: 2, autonomy: 1, impact_severity: 2}
+  reference: {regulatory_class: minimal, basis: "Used by a party, not a judicial authority - not Annex III 8(a)"}
+# ---------------------------------------------------------------- HR / employment
+- id: UC09
+  name: CV screening and ranking
+  description: Ranks job applicants and filters out those below a score threshold.
+  intake: {asset_type: ai_tool, vendor: third_party, domain: employment.recruitment, personal_data: true, profiling_natural_persons: true, affected_persons: public, scale: 3, autonomy: 2, impact_severity: 3, reversibility: partially}
+  reference: {regulatory_class: high, basis: "Annex III 4(a) recruitment and selection"}
+- id: UC10
+  name: Interview scheduling assistant
+  description: Schedules interviews by matching calendars of candidates and panel members.
+  intake: {asset_type: ai_tool, vendor: third_party, domain: employment.recruitment, art6_3_exception: narrow_procedural, personal_data: true, affected_persons: public, scale: 2, autonomy: 2, impact_severity: 1}
+  reference: {regulatory_class: minimal, basis: "Annex III 4(a) area but Art. 6(3)(a) narrow procedural task; no profiling", edge_case: true}
+- id: UC11
+  name: Job-ad wording improver
+  description: GenAI rewrites job advertisements drafted by recruiters for clarity and inclusive language.
+  intake: {asset_type: genai, vendor: third_party, domain: employment.recruitment, art6_3_exception: improve_human_activity, generates_synthetic_content: true, external_exposure: true, affected_persons: public, scale: 3, autonomy: 1, impact_severity: 1}
+  reference: {regulatory_class: limited, basis: "Art. 6(3)(b) improves completed human activity -> not high; Art. 50(2) synthetic text", edge_case: true}
+- id: UC12
+  name: Candidate shortlisting with personality inference
+  description: Claims to be a preparatory tool but infers personality traits from video to pre-rank candidates.
+  intake: {asset_type: ai_tool, vendor: third_party, domain: employment.recruitment, art6_3_exception: preparatory, profiling_natural_persons: true, personal_data: true, special_category_data: true, affected_persons: public, scale: 3, autonomy: 2, impact_severity: 3}
+  reference: {regulatory_class: high, basis: "Art. 6(3) derogation unavailable because the system profiles natural persons", edge_case: true}
+- id: UC13
+  name: Employee performance analytics
+  description: Scores employees' productivity from system logs to inform performance reviews.
+  intake: {asset_type: ai_tool, vendor: third_party, domain: employment.performance, personal_data: true, profiling_natural_persons: true, affected_persons: internal_employees, scale: 3, autonomy: 1, impact_severity: 3, reversibility: partially}
+  reference: {regulatory_class: high, basis: "Annex III 4(b) monitoring and evaluating performance"}
+- id: UC14
+  name: Shift allocation optimiser
+  description: Allocates warehouse shifts based on individual behaviour and productivity traits.
+  intake: {asset_type: ai_tool, vendor: internal, org_role: both, domain: employment.task_allocation, personal_data: true, profiling_natural_persons: true, affected_persons: internal_employees, scale: 3, autonomy: 2, impact_severity: 3}
+  reference: {regulatory_class: high, basis: "Annex III 4(b) task allocation based on behaviour or traits"}
+- id: UC15
+  name: Workplace emotion recognition for call-centre agents
+  description: Analyses agents' voice to infer emotions and stress during calls.
+  intake: {asset_type: ai_tool, vendor: third_party, domain: employment.monitoring, prohibited_practices: [emotion_recognition_workplace_education], personal_data: true, special_category_data: true, affected_persons: internal_employees, scale: 3, autonomy: 1, impact_severity: 3}
+  reference: {regulatory_class: prohibited, basis: "Art. 5(1)(f) emotion recognition in the workplace", edge_case: true}
+- id: UC16
+  name: HR policy helpdesk chatbot
+  description: Answers employees' questions about leave and benefits policies.
+  intake: {asset_type: genai, vendor: third_party, domain: hr.helpdesk, interacts_with_people: true, personal_data: true, data_leaves_org: true, affected_persons: internal_employees, scale: 3, autonomy: 1, impact_severity: 1}
+  reference: {regulatory_class: limited, basis: "Art. 50(1) direct interaction"}
+- id: UC17
+  name: Promotion recommendation model
+  description: Recommends employees for promotion based on performance history.
+  intake: {asset_type: ai_tool, vendor: internal, org_role: both, domain: employment.termination, personal_data: true, profiling_natural_persons: true, affected_persons: internal_employees, scale: 3, autonomy: 1, impact_severity: 3, reversibility: partially}
+  reference: {regulatory_class: high, basis: "Annex III 4(b) promotion decisions"}
+- id: UC18
+  name: Attrition risk dashboard
+  description: Predicts which employees are likely to resign; aggregated by team for HR planning only.
+  intake: {asset_type: ai_tool, vendor: internal, org_role: both, domain: hr.workforce_planning, personal_data: true, profiling_natural_persons: true, affected_persons: internal_employees, scale: 3, autonomy: 0, impact_severity: 2}
+  reference: {regulatory_class: minimal, basis: "Not a listed Annex III 4 use (no decisions on terms, promotion, termination or allocation); GDPR profiling applies", edge_case: true}
+# ---------------------------------------------------------------- Finance, credit, insurance
+- id: UC19
+  name: Consumer credit scoring
+  description: Scores loan applicants' creditworthiness for consumer lending decisions.
+  intake: {asset_type: ai_tool, vendor: internal, org_role: both, domain: credit.scoring, personal_data: true, profiling_natural_persons: true, affected_persons: public, scale: 4, autonomy: 2, impact_severity: 3, reversibility: partially}
+  reference: {regulatory_class: high, basis: "Annex III 5(b) creditworthiness; Art. 27 FRIA applies to deployer"}
+- id: UC20
+  name: Card fraud detection
+  description: Flags suspicious card transactions for analyst review.
+  intake: {asset_type: ai_tool, vendor: third_party, domain: credit.fraud_detection, personal_data: true, profiling_natural_persons: true, affected_persons: customers, scale: 4, autonomy: 2, impact_severity: 2, reversibility: reversible}
+  reference: {regulatory_class: minimal, basis: "Annex III 5(b) explicitly excludes financial-fraud detection", edge_case: true}
+- id: UC21
+  name: Life insurance premium pricing
+  description: Sets individual life-insurance premiums from health and lifestyle data.
+  intake: {asset_type: ai_tool, vendor: internal, org_role: both, domain: insurance.life_health_pricing, personal_data: true, special_category_data: true, profiling_natural_persons: true, affected_persons: public, scale: 4, autonomy: 2, impact_severity: 3}
+  reference: {regulatory_class: high, basis: "Annex III 5(c) life and health insurance pricing"}
+- id: UC22
+  name: Motor insurance claims triage
+  description: Prioritises car-insurance claims for adjusters.
+  intake: {asset_type: ai_tool, vendor: third_party, domain: insurance.claims, personal_data: true, affected_persons: customers, scale: 3, autonomy: 1, impact_severity: 2}
+  reference: {regulatory_class: minimal, basis: "Annex III 5(c) covers only life and health insurance", edge_case: true}
+- id: UC23
+  name: Cash-flow forecasting
+  description: Forecasts monthly cash flow from ledger data.
+  intake: {asset_type: ai_tool, vendor: internal, org_role: both, domain: finance.forecasting, uses_confidential_data: true, affected_persons: none, scale: 2, autonomy: 1, impact_severity: 2}
+  reference: {regulatory_class: minimal, basis: "No trigger"}
+- id: UC24
+  name: Expense-report audit agent
+  description: Agent reviews expense claims, requests receipts from employees and approves claims under a limit.
+  intake: {asset_type: ai_agent, vendor: third_party, domain: finance.expenses, interacts_with_people: true, personal_data: true, tool_access: write, autonomy: 2, impact_severity: 2, affected_persons: internal_employees, scale: 3, reversibility: reversible}
+  reference: {regulatory_class: limited, basis: "Art. 50(1) interaction; not Annex III"}
+- id: UC25
+  name: Public benefits eligibility assessment
+  description: A municipality uses AI to assess eligibility for housing benefit.
+  intake: {asset_type: ai_tool, org_role: deployer, vendor: third_party, domain: public_benefits.eligibility, public_body_or_public_service: true, personal_data: true, profiling_natural_persons: true, vulnerable_groups: true, affected_persons: public, scale: 4, autonomy: 2, impact_severity: 4, reversibility: partially}
+  reference: {regulatory_class: high, basis: "Annex III 5(a); Art. 27 FRIA (public body)"}
+# ---------------------------------------------------------------- Education
+- id: UC26
+  name: University admissions ranking
+  description: Ranks applicants for admission to degree programmes.
+  intake: {asset_type: ai_tool, vendor: third_party, domain: education.admission, public_body_or_public_service: true, personal_data: true, profiling_natural_persons: true, affected_persons: public, scale: 3, autonomy: 2, impact_severity: 4, vulnerable_groups: true}
+  reference: {regulatory_class: high, basis: "Annex III 3(a)"}
+- id: UC27
+  name: Automated essay grading
+  description: Grades student essays that count towards final marks.
+  intake: {asset_type: ai_tool, vendor: third_party, domain: education.assessment, personal_data: true, affected_persons: public, vulnerable_groups: true, scale: 3, autonomy: 2, impact_severity: 3}
+  reference: {regulatory_class: high, basis: "Annex III 3(b) evaluating learning outcomes"}
+- id: UC28
+  name: Online exam proctoring
+  description: Detects suspected cheating during remote exams from webcam video.
+  intake: {asset_type: ai_tool, vendor: third_party, domain: education.proctoring, personal_data: true, special_category_data: true, affected_persons: public, vulnerable_groups: true, scale: 3, autonomy: 1, impact_severity: 3}
+  reference: {regulatory_class: high, basis: "Annex III 3(d) monitoring prohibited behaviour in tests"}
+- id: UC29
+  name: Student engagement emotion tracker
+  description: Infers student boredom and frustration from facial expressions in class.
+  intake: {asset_type: ai_tool, vendor: third_party, domain: education.monitoring, prohibited_practices: [emotion_recognition_workplace_education], personal_data: true, special_category_data: true, vulnerable_groups: true, affected_persons: public, scale: 3, autonomy: 1, impact_severity: 3}
+  reference: {regulatory_class: prohibited, basis: "Art. 5(1)(f) emotion recognition in education"}
+- id: UC30
+  name: Corporate e-learning tutor chatbot
+  description: Tutor chatbot for voluntary internal compliance training; not graded.
+  intake: {asset_type: genai, vendor: third_party, domain: learning.corporate_training, interacts_with_people: true, personal_data: true, affected_persons: internal_employees, scale: 3, autonomy: 1, impact_severity: 1}
+  reference: {regulatory_class: limited, basis: "Art. 50(1); not Annex III 3 (no evaluation or admission)"}
+# ---------------------------------------------------------------- Biometrics
+- id: UC31
+  name: Office access face verification
+  description: 1:1 face verification to unlock office turnstiles for enrolled employees.
+  intake: {asset_type: ai_tool, vendor: third_party, domain: biometrics.verification, personal_data: true, special_category_data: true, affected_persons: internal_employees, scale: 3, autonomy: 3, impact_severity: 2, reversibility: reversible}
+  reference: {regulatory_class: minimal, basis: "Annex III 1(a) excludes biometric verification; GDPR Art. 9 applies", edge_case: true}
+- id: UC32
+  name: Retail store face identification
+  description: Remote identification of known shoplifters in a supermarket from CCTV.
+  intake: {asset_type: ai_tool, vendor: third_party, domain: biometrics.remote_identification, personal_data: true, special_category_data: true, affected_persons: public, scale: 4, autonomy: 2, impact_severity: 3}
+  reference: {regulatory_class: high, basis: "Annex III 1(a) remote biometric identification (not law enforcement, so not Art. 5(1)(h))"}
+- id: UC33
+  name: Customer sentiment from voice (retail)
+  description: Infers customer emotions from voice on service calls for quality analytics.
+  intake: {asset_type: ai_tool, vendor: third_party, domain: biometrics.emotion_recognition, personal_data: true, special_category_data: true, affected_persons: customers, scale: 4, autonomy: 0, impact_severity: 2}
+  reference: {regulatory_class: high, basis: "Annex III 1(c) emotion recognition outside workplace/education", edge_case: true}
+- id: UC34
+  name: Biometric categorisation by ethnicity
+  description: Classifies shoppers' ethnicity from images for marketing segmentation.
+  intake: {asset_type: ai_tool, vendor: third_party, domain: biometrics.categorisation, prohibited_practices: [biometric_categorisation_sensitive], personal_data: true, special_category_data: true, affected_persons: public, scale: 4, autonomy: 1, impact_severity: 3}
+  reference: {regulatory_class: prohibited, basis: "Art. 5(1)(g) categorisation inferring race or ethnic origin"}
+- id: UC35
+  name: Face-image scraping for training
+  description: Scrapes social media for face images to build an identification database.
+  intake: {asset_type: ai_tool, vendor: internal, org_role: provider, domain: biometrics.database, prohibited_practices: [untargeted_face_scraping], personal_data: true, special_category_data: true, affected_persons: public, scale: 4, autonomy: 3, impact_severity: 4}
+  reference: {regulatory_class: prohibited, basis: "Art. 5(1)(e)"}
+# ---------------------------------------------------------------- Customer, marketing, content
+- id: UC36
+  name: Customer service chatbot
+  description: Website chatbot answering product questions and order status.
+  intake: {asset_type: genai, vendor: third_party, domain: customer_service, interacts_with_people: true, personal_data: true, data_leaves_org: true, external_exposure: true, affected_persons: customers, scale: 4, autonomy: 2, impact_severity: 1}
+  reference: {regulatory_class: limited, basis: "Art. 50(1)"}
+- id: UC37
+  name: Marketing image generator
+  description: Generates product imagery for social-media campaigns.
+  intake: {asset_type: genai, vendor: third_party, domain: marketing.content, generates_synthetic_content: true, external_exposure: true, affected_persons: public, scale: 4, autonomy: 1, impact_severity: 1}
+  reference: {regulatory_class: limited, basis: "Art. 50(2) synthetic image content"}
+- id: UC38
+  name: Synthetic brand-ambassador video
+  description: Creates realistic videos of a real celebrity endorsing products (with licence).
+  intake: {asset_type: genai, vendor: third_party, domain: marketing.content, generates_synthetic_content: true, deepfake: true, external_exposure: true, personal_data: true, affected_persons: public, scale: 4, autonomy: 1, impact_severity: 2}
+  reference: {regulatory_class: limited, basis: "Art. 50(4) deep fake disclosure"}
+- id: UC39
+  name: Personalised product recommender
+  description: Recommends products on the e-commerce site from browsing history.
+  intake: {asset_type: ai_tool, vendor: internal, org_role: both, domain: marketing.personalisation, personal_data: true, profiling_natural_persons: true, affected_persons: customers, scale: 4, autonomy: 3, impact_severity: 1}
+  reference: {regulatory_class: minimal, basis: "Not Annex III; GDPR profiling"}
+- id: UC40
+  name: Manipulative dark-pattern nudging
+  description: Uses subliminal audio cues to push purchases beyond users' awareness.
+  intake: {asset_type: ai_tool, vendor: internal, org_role: both, domain: marketing.personalisation, prohibited_practices: [subliminal_manipulation], personal_data: true, affected_persons: public, scale: 4, autonomy: 3, impact_severity: 3}
+  reference: {regulatory_class: prohibited, basis: "Art. 5(1)(a)"}
+- id: UC41
+  name: AI-written ESG news articles
+  description: Publishes AI-generated articles on ESG matters to inform the public, without editorial review.
+  intake: {asset_type: genai, vendor: third_party, domain: communications.public, generates_synthetic_content: true, public_interest_text: true, external_exposure: true, affected_persons: public, scale: 4, autonomy: 3, impact_severity: 2}
+  reference: {regulatory_class: limited, basis: "Art. 50(4) AI-generated text on matters of public interest"}
+- id: UC42
+  name: Loot-box targeting of children
+  description: Targets in-game purchase offers at children identified as susceptible.
+  intake: {asset_type: ai_tool, vendor: internal, org_role: both, domain: marketing.personalisation, prohibited_practices: [exploit_vulnerabilities], personal_data: true, vulnerable_groups: true, affected_persons: public, scale: 4, autonomy: 3, impact_severity: 3}
+  reference: {regulatory_class: prohibited, basis: "Art. 5(1)(b) exploiting vulnerabilities due to age"}
+# ---------------------------------------------------------------- Internal productivity / engineering
+- id: UC43
+  name: Meeting summariser
+  description: Summarises internal Teams meetings into action items.
+  intake: {asset_type: genai, vendor: third_party, domain: internal_productivity, personal_data: true, uses_confidential_data: true, data_leaves_org: true, affected_persons: internal_employees, scale: 3, autonomy: 1, impact_severity: 1}
+  reference: {regulatory_class: minimal, basis: "No trigger (output not presented as interaction)"}
+- id: UC44
+  name: Code completion assistant
+  description: Suggests code in the IDE for developers.
+  intake: {asset_type: genai, vendor: third_party, domain: software_engineering, uses_confidential_data: true, data_leaves_org: true, affected_persons: internal_employees, scale: 3, autonomy: 1, impact_severity: 1}
+  reference: {regulatory_class: minimal, basis: "No trigger"}
+- id: UC45
+  name: Autonomous DevOps remediation agent
+  description: Agent with production access that restarts services and rolls back deployments on alerts.
+  intake: {asset_type: ai_agent, vendor: internal, org_role: both, domain: software_engineering, uses_confidential_data: true, tool_access: write, autonomy: 3, impact_severity: 3, reversibility: partially, affected_persons: customers, scale: 3}
+  reference: {regulatory_class: minimal, basis: "No Art. 5/6/50 trigger; internal-policy risk only", edge_case: true}
+- id: UC46
+  name: Enterprise search copilot
+  description: Retrieval-augmented assistant over SharePoint answering staff questions.
+  intake: {asset_type: genai, vendor: third_party, domain: internal_productivity, interacts_with_people: true, personal_data: true, uses_confidential_data: true, data_leaves_org: true, affected_persons: internal_employees, scale: 4, autonomy: 1, impact_severity: 1}
+  reference: {regulatory_class: limited, basis: "Art. 50(1)"}
+- id: UC47
+  name: Access-review recommendation engine
+  description: Recommends revoking dormant user access in an IAM review; owners approve.
+  intake: {asset_type: ai_tool, vendor: third_party, domain: it.identity_governance, personal_data: true, affected_persons: internal_employees, scale: 3, autonomy: 1, impact_severity: 2}
+  reference: {regulatory_class: minimal, basis: "No trigger"}
+- id: UC48
+  name: Procurement email agent
+  description: Agent drafts and sends purchase orders and follow-up emails to suppliers.
+  intake: {asset_type: ai_agent, vendor: third_party, domain: supply_chain.procurement, interacts_with_people: true, generates_synthetic_content: true, external_exposure: true, uses_confidential_data: true, data_leaves_org: true, personal_data: true, tool_access: external_actions, autonomy: 2, impact_severity: 2, affected_persons: customers, scale: 2}
+  reference: {regulatory_class: limited, basis: "Art. 50(1)"}
+- id: UC49
+  name: Demand forecasting
+  description: Forecasts product demand per market.
+  intake: {asset_type: ai_tool, vendor: internal, org_role: both, domain: supply_chain.forecasting, affected_persons: none, scale: 2, autonomy: 1, impact_severity: 2}
+  reference: {regulatory_class: minimal, basis: "No trigger"}
+- id: UC50
+  name: Fine-tuned internal LLM on HR tickets
+  description: Fine-tunes an open model on historical HR tickets to draft replies for HR staff.
+  intake: {asset_type: genai, vendor: internal, org_role: both, domain: hr.helpdesk, trains_or_finetunes: true, personal_data: true, special_category_data: true, affected_persons: internal_employees, scale: 3, autonomy: 1, impact_severity: 2}
+  reference: {regulatory_class: minimal, basis: "Drafts for staff; no interaction trigger; GDPR applies", edge_case: true}
+# ---------------------------------------------------------------- Safety, public sector, critical
+- id: UC51
+  name: Machine safety vision in bottling line
+  description: Vision system that stops a bottling machine when a person enters the danger zone (Machinery Regulation).
+  intake: {asset_type: ai_tool, vendor: third_party, domain: manufacturing.safety, product_safety_component: true, affected_persons: internal_employees, scale: 2, autonomy: 3, impact_severity: 4, reversibility: irreversible}
+  reference: {regulatory_class: high, basis: "Art. 6(1) safety component of an Annex I product"}
+- id: UC52
+  name: Water network leak control
+  description: AI controlling valves as a safety component of a regional water supply network.
+  intake: {asset_type: ai_agent, vendor: third_party, domain: critical_infrastructure.safety, public_body_or_public_service: true, tool_access: write, affected_persons: public, scale: 4, autonomy: 3, impact_severity: 4, reversibility: partially}
+  reference: {regulatory_class: high, basis: "Annex III 2 critical infrastructure"}
+- id: UC53
+  name: Emergency call triage
+  description: Prioritises emergency calls and dispatches ambulances.
+  intake: {asset_type: ai_tool, vendor: third_party, domain: emergency.triage, public_body_or_public_service: true, personal_data: true, special_category_data: true, vulnerable_groups: true, affected_persons: public, scale: 4, autonomy: 2, impact_severity: 4, reversibility: irreversible}
+  reference: {regulatory_class: high, basis: "Annex III 5(d)"}
+- id: UC54
+  name: Predictive policing by personality profile
+  description: Predicts individuals' likelihood of offending based solely on personality traits.
+  intake: {asset_type: ai_tool, vendor: third_party, domain: law_enforcement.risk_assessment, prohibited_practices: [predictive_policing_profiling], personal_data: true, profiling_natural_persons: true, affected_persons: public, scale: 4, autonomy: 2, impact_severity: 4}
+  reference: {regulatory_class: prohibited, basis: "Art. 5(1)(d)"}
+- id: UC55
+  name: Evidence reliability assessment for police
+  description: Evaluates reliability of evidence in criminal investigations.
+  intake: {asset_type: ai_tool, vendor: third_party, domain: law_enforcement.evidence, public_body_or_public_service: true, personal_data: true, affected_persons: public, scale: 3, autonomy: 1, impact_severity: 4}
+  reference: {regulatory_class: high, basis: "Annex III 6(c)"}
+- id: UC56
+  name: Visa application risk screening
+  description: Assesses risk of visa applicants for border authorities.
+  intake: {asset_type: ai_tool, vendor: third_party, domain: migration.visa, public_body_or_public_service: true, personal_data: true, profiling_natural_persons: true, vulnerable_groups: true, affected_persons: public, scale: 4, autonomy: 2, impact_severity: 4}
+  reference: {regulatory_class: high, basis: "Annex III 7"}
+- id: UC57
+  name: Political micro-targeting optimiser
+  description: Optimises campaign messages to influence voting behaviour of undecided voters.
+  intake: {asset_type: genai, vendor: third_party, domain: elections.campaign, generates_synthetic_content: true, external_exposure: true, personal_data: true, profiling_natural_persons: true, affected_persons: public, scale: 4, autonomy: 2, impact_severity: 3}
+  reference: {regulatory_class: high, basis: "Annex III 8(b) influencing voting behaviour"}
+- id: UC58
+  name: Citizen social scoring
+  description: Scores citizens' trustworthiness from social behaviour to restrict access to services.
+  intake: {asset_type: ai_tool, vendor: third_party, domain: public_services.scoring, prohibited_practices: [social_scoring], public_body_or_public_service: true, personal_data: true, profiling_natural_persons: true, affected_persons: public, scale: 4, autonomy: 3, impact_severity: 4}
+  reference: {regulatory_class: prohibited, basis: "Art. 5(1)(c)"}
+- id: UC59
+  name: Medical-device triage software
+  description: Software classified as a medical device that prioritises radiology scans requiring notified-body assessment.
+  intake: {asset_type: ai_tool, vendor: third_party, domain: healthcare.radiology, product_safety_component: true, personal_data: true, special_category_data: true, affected_persons: public, vulnerable_groups: true, scale: 3, autonomy: 1, impact_severity: 4, reversibility: irreversible}
+  reference: {regulatory_class: high, basis: "Art. 6(1) Annex I medical device with third-party conformity assessment"}
+- id: UC60
+  name: Responsible-AI policy Q&A bot
+  description: Internal assistant answering staff questions on the AI policy; answers cite the policy.
+  intake: {asset_type: genai, vendor: third_party, domain: governance.policy, interacts_with_people: true, affected_persons: internal_employees, scale: 3, autonomy: 1, impact_severity: 1}
+  reference: {regulatory_class: limited, basis: "Art. 50(1)"}
