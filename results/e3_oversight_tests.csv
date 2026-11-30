@@ -1,0 +1,4 @@
+comparison,delta_flaw_catch,z,p_value
+P1 Blind-first vs P0 Recommendation-first,0.297588490539564,137.79079236271286,0.0
+P2 Blind-first + rationale vs P0 Recommendation-first,0.4504007810636879,197.23571273651714,0.0
+P3 Blind-first dual + escalation vs P0 Recommendation-first,0.6168242907158252,262.5652023500897,0.0

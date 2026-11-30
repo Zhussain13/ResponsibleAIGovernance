@@ -1,0 +1,7 @@
+tier,strategy,cases,questions,requester_min,specialist_h,coverage
+T1,RAIFlow (tier + routing),12,10.833333333333334,42.916666666666664,3.75,1.0
+T1,Uniform (full),12,64.0,441.0,20.0,1.0
+T2,RAIFlow (tier + routing),17,25.823529411764707,136.0,9.588235294117647,1.0
+T2,Uniform (full),17,64.0,441.0,20.0,1.0
+T3,RAIFlow (tier + routing),23,38.78260869565217,248.08695652173913,13.717391304347826,1.0
+T3,Uniform (full),23,64.0,441.0,20.0,1.0

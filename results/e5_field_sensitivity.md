@@ -1,0 +1,24 @@
+| field                         |   perturbations |   reg_change_rate |   tier_change_rate |   tier_lowered_rate |
+|:------------------------------|----------------:|------------------:|-------------------:|--------------------:|
+| prohibited_practices          |              60 |             1.000 |              1.000 |               0.133 |
+| product_safety_component      |              60 |             0.550 |              0.483 |               0.000 |
+| special_category_data         |              60 |             0.000 |              0.217 |               0.000 |
+| impact_severity               |              97 |             0.000 |              0.155 |               0.052 |
+| vulnerable_groups             |              60 |             0.000 |              0.133 |               0.000 |
+| personal_data                 |              60 |             0.000 |              0.117 |               0.100 |
+| trains_or_finetunes           |              60 |             0.000 |              0.100 |               0.000 |
+| autonomy                      |             107 |             0.000 |              0.093 |               0.056 |
+| art6_3_exception              |              60 |             0.167 |              0.067 |               0.033 |
+| external_exposure             |              60 |             0.000 |              0.067 |               0.050 |
+| generates_synthetic_content   |              60 |             0.333 |              0.067 |               0.050 |
+| scale                         |              98 |             0.000 |              0.061 |               0.041 |
+| reversibility                 |              69 |             0.000 |              0.058 |               0.000 |
+| affected_persons              |              89 |             0.000 |              0.056 |               0.045 |
+| profiling_natural_persons     |              60 |             0.050 |              0.033 |               0.000 |
+| uses_confidential_data        |              60 |             0.000 |              0.017 |               0.000 |
+| tool_access                   |              63 |             0.000 |              0.016 |               0.000 |
+| data_leaves_org               |              60 |             0.000 |              0.000 |               0.000 |
+| deepfake                      |              60 |             0.283 |              0.000 |               0.000 |
+| interacts_with_people         |              60 |             0.400 |              0.000 |               0.000 |
+| public_body_or_public_service |              60 |             0.000 |              0.000 |               0.000 |
+| public_interest_text          |              60 |             0.283 |              0.000 |               0.000 |

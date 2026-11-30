@@ -1,0 +1,9 @@
+dataset,comparison,median_diff_min,wilcoxon_W,p_value,n
+RAIFlow-Bench (n=60),RAIFlow vs Uniform (full),-291.0,0.0,3.4754056241898334e-10,52
+RAIFlow-Bench (n=60),RAIFlow vs Tier-only,-151.0,0.0,3.4710458184192976e-10,52
+"Synthetic 1k, low-risk heavy (5% high)",RAIFlow vs Uniform (full),-324.0,0.0,3.600490439580025e-163,987
+"Synthetic 1k, low-risk heavy (5% high)",RAIFlow vs Tier-only,-213.0,0.0,3.515666308830364e-163,987
+"Synthetic 1k, default (13% high)",RAIFlow vs Uniform (full),-310.0,0.0,1.560597010772555e-160,971
+"Synthetic 1k, default (13% high)",RAIFlow vs Tier-only,-205.0,0.0,1.5381816156314294e-160,971
+"Synthetic 1k, high-risk heavy (30% high)",RAIFlow vs Uniform (full),-305.0,0.0,3.8158326608736627e-162,981
+"Synthetic 1k, high-risk heavy (30% high)",RAIFlow vs Tier-only,-159.0,0.0,3.7273888068874865e-162,981
